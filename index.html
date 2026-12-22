@@ -3,243 +3,373 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>· 文艺复古信笺 · 写给春天</title>
+  <meta name="theme-color" content="#f7f1e0">
+  <title>写给 Babe 的信</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', 'Courier', '楷体', 'KaiTi', 'Times New Roman', serif; }
-    body { background-color: #f7f1e0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1rem; background-image: radial-gradient(circle at 10% 30%, rgba(204, 221, 170, 0.3) 0%, transparent 35%), radial-gradient(circle at 90% 70%, rgba(235, 210, 140, 0.4) 0%, transparent 40%); }
-    .stage { position: relative; max-width: 680px; width: 100%; }
-    .envelope { position: relative; width: 100%; max-width: 520px; margin: 0 auto; aspect-ratio: 1.65 / 1; background-color: #e8dac8; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="1" stitchTiles="stitch"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.08 0"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.2"/></svg>'); background-blend-mode: overlay; border-radius: 8px; box-shadow: 6px 10px 20px rgba(120, 90, 40, 0.25), 0 0 0 1px #d6c6ad inset; z-index: 2; transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.6s ease 0.3s, box-shadow 0.3s ease; }
-    .envelope-flap { position: absolute; top: 0; left: 0; width: 100%; height: 55%; background: linear-gradient(160deg, #dccdb8 0%, #cfbea5 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 8px 8px 0 0; box-shadow: 0 4px 8px rgba(120, 90, 40, 0.1); z-index: 5; transform-origin: top center; transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1); backface-visibility: hidden; }
-    .envelope::before, .envelope::after { content: ''; position: absolute; bottom: 0; width: 50%; height: 55%; background-color: #d8c9b4; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="1" stitchTiles="stitch"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.08 0"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.2"/></svg>'); background-blend-mode: overlay; z-index: 1; }
-    .envelope::before { left: 0; clip-path: polygon(0 0, 100% 100%, 0 100%); border-radius: 0 0 0 8px; }
-    .envelope::after { right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); border-radius: 0 0 8px 0; }
-    .wax-seal { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 88px; height: 88px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #c0392b, #8e1a0f 70%); box-shadow: 0 4px 12px rgba(80, 20, 10, 0.5), inset 0 2px 6px rgba(255, 180, 160, 0.3), inset 0 -4px 8px rgba(40, 0, 0, 0.4), 0 0 0 3px #a52216; z-index: 10; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; align-items: center; justify-content: center; background-image: radial-gradient(circle at 35% 35%, rgba(255, 200, 180, 0.4) 0%, transparent 40%), repeating-radial-gradient(circle at 50% 50%, transparent 0, transparent 3px, rgba(0,0,0,0.05) 4px); animation: sealPulse 2.5s ease-in-out infinite; }
-    @keyframes sealPulse { 0%, 100% { box-shadow: 0 4px 12px rgba(80, 20, 10, 0.5), inset 0 2px 6px rgba(255, 180, 160, 0.3), inset 0 -4px 8px rgba(40, 0, 0, 0.4), 0 0 0 3px #a52216, 0 0 0 0 rgba(185, 70, 50, 0.4); } 50% { box-shadow: 0 4px 12px rgba(80, 20, 10, 0.5), inset 0 2px 6px rgba(255, 180, 160, 0.3), inset 0 -4px 8px rgba(40, 0, 0, 0.4), 0 0 0 3px #a52216, 0 0 0 10px rgba(185, 70, 50, 0.15); } }
-    .wax-seal:hover { transform: translate(-50%, -50%) scale(1.08); }
-    .wax-seal::before { content: '✉'; font-size: 2rem; color: rgba(255, 220, 200, 0.85); text-shadow: 1px 1px 2px rgba(60, 10, 0, 0.5), -1px -1px 2px rgba(255, 180, 160, 0.2); transform: rotate(-10deg); }
-    .envelope-recipient { position: absolute; bottom: 14%; left: 50%; transform: translateX(-50%); font-size: 1.25rem; font-family: '楷体', 'KaiTi', cursive; color: #4a5c2e; letter-spacing: 2px; text-shadow: 1px 1px 0 rgba(255, 250, 240, 0.5); z-index: 3; white-space: nowrap; max-width: 80%; overflow: hidden; text-overflow: ellipsis; }
-    .seal-hint { text-align: center; margin-top: 1.8rem; font-size: 0.95rem; color: #7a6b54; letter-spacing: 3px; font-family: '楷体', 'KaiTi', cursive; opacity: 0.85; transition: opacity 0.4s ease; position: relative; z-index: 1; }
-    .seal-hint span { display: inline-block; animation: hintFloat 2s ease-in-out infinite; }
-    @keyframes hintFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-    .letter-paper { position: absolute; top: 0; left: 50%; transform: translateX(-50%) translateY(8%); width: 100%; max-width: 680px; background-color: #e8dac8; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="1" stitchTiles="stitch"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.08 0"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.2"/></svg>'); background-blend-mode: overlay; border-radius: 4px 20px 20px 4px; box-shadow: 6px 10px 20px rgba(120, 90, 40, 0.2), 0 0 0 1px #d6c6ad inset, 2px 2px 10px rgba(0, 0, 0, 0.05) inset; padding: 2.5rem 2rem 2rem 2.5rem; border-left: 6px solid #b8a88b; z-index: 3; opacity: 0; transform: translateX(-50%) translateY(8%) scale(0.96); transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.5s ease 0.15s, box-shadow 0.4s ease; pointer-events: none; }
-    .letter-paper::before { content: ''; position: absolute; top: 20px; right: 20px; width: 60px; height: 60px; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M74 20 Q80 10 88 20 Q94 30 82 40 Q78 48 68 42 Q60 36 66 26 Q68 18 74 20" fill="%23b9cf9b" opacity="0.5" /><path d="M20 70 Q28 62 36 70 Q44 80 34 88 Q26 94 18 84 Q12 74 20 70" fill="%23c0d6a4" opacity="0.5"/></svg>') no-repeat; background-size: contain; opacity: 0.5; pointer-events: none; }
-    .letter-paper::after { content: '🍃'; position: absolute; bottom: 10px; left: 10px; font-size: 2rem; opacity: 0.3; color: #a8b88b; transform: rotate(-15deg); pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.05)); }
-    .recipient-header { display: flex; align-items: baseline; gap: 8px; border-bottom: 1px dashed #b8aa92; padding-bottom: 1rem; margin-bottom: 1.5rem; font-size: 1.2rem; letter-spacing: 2px; color: #5a4e3c; text-shadow: 1px 1px 0 rgba(255, 250, 240, 0.6); }
-    .recipient-header .label { font-size: 0.9rem; text-transform: uppercase; color: #9b8b74; font-weight: 300; margin-right: 8px; background: #dccdb8; padding: 0.2rem 0.6rem; border-radius: 20px; letter-spacing: 2px; }
-    .recipient-name { font-size: 1.8rem; font-weight: 500; font-family: '楷体', 'KaiTi', 'Courier New', cursive; color: #4a5c2e; line-height: 1.2; word-break: break-word; flex: 1; transition: all 0.2s; text-shadow: 2px 2px 2px rgba(160, 140, 100, 0.1); }
-    .recipient-name:empty::before { content: '未填写'; color: #baa78b; font-style: italic; font-size: 1.2rem; opacity: 0.8; }
-    .letter-content { margin: 1.8rem 0; position: relative; }
-    .letter-text-wrapper { position: relative; width: 100%; transition: max-height 0.4s cubic-bezier(0.23, 1, 0.32, 1); max-height: none; overflow: visible; }
-    .letter-text-wrapper.folded { max-height: 180px; overflow: hidden; }
-    .letter-text { width: 100%; background: transparent; border: none; outline: none; resize: none; font-size: 1.2rem; line-height: 1.9; color: #3e3a2e; font-family: '楷体', 'KaiTi', 'Courier New', cursive; padding: 0.2rem 0; border-bottom: 1px solid #dacfbc; transition: border 0.2s; background-image: repeating-linear-gradient(to bottom, transparent, transparent 37px, #d6c6ad 38px, transparent 39px); background-size: 100% 39px; background-position: 0 8px; min-height: 200px; overflow-y: auto; }
-    .letter-text:focus { border-bottom-color: #b8aa8a; }
-    .fold-toggle { display: inline-block; background: #ddcfba; color: #5a4e3a; border: 1px solid #c8b69c; padding: 0.3rem 1rem; border-radius: 30px; font-size: 0.8rem; letter-spacing: 2px; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 4px rgba(140, 110, 70, 0.1); margin-top: 0.5rem; font-weight: 300; }
-    .fold-toggle:hover { background: #cfbea5; color: #3e4f2a; box-shadow: 0 4px 6px rgba(140, 110, 70, 0.2); }
-    .letter-text-wrapper.folded::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 60px; background: linear-gradient(transparent, #e8dac8 85%); pointer-events: none; opacity: 1; }
-    .letter-text-wrapper:not(.folded)::after { opacity: 0; pointer-events: none; }
-    .signature-area { display: flex; justify-content: flex-end; align-items: baseline; gap: 10px; margin-top: 1rem; border-top: 1px dashed #b8aa92; padding-top: 1.2rem; font-size: 1.1rem; color: #5a4e3c; }
-    .signature-label { font-size: 0.9rem; color: #9b8b74; letter-spacing: 2px; font-weight: 300; }
-    .signature-input { background: transparent; border: none; border-bottom: 1px solid #b8aa92; outline: none; font-size: 1.3rem; font-family: '楷体', 'KaiTi', 'Courier New', cursive; color: #4a5c2e; text-align: right; padding: 0.2rem 0.5rem; width: auto; min-width: 150px; max-width: 250px; transition: border 0.2s; letter-spacing: 1px; }
-    .signature-input:focus { border-bottom-color: #96a87b; }
-    .generate-btn { display: block; width: 100%; margin: 2rem 0 1rem; background: #b9cf9b; border: 1px solid #cfe0b5; padding: 0.9rem 1.5rem; border-radius: 40px; font-size: 1rem; letter-spacing: 4px; color: #3e4a2e; font-weight: 500; text-transform: uppercase; cursor: pointer; transition: all 0.2s; box-shadow: 0 6px 0 #8b9e6b, 0 8px 12px rgba(100, 80, 40, 0.15); font-family: 'Courier New', '楷体', monospace; text-shadow: 0 1px 0 rgba(255, 255, 220, 0.5); }
-    .generate-btn:hover { background: #c7dbb0; box-shadow: 0 4px 0 #8b9e6b, 0 8px 12px rgba(100, 80, 40, 0.2); transform: translateY(2px); }
-    .generate-btn:active { transform: translateY(6px); box-shadow: 0 2px 0 #8b9e6b, 0 8px 12px rgba(100, 80, 40, 0.1); }
-    .link-container { margin-top: 1rem; background: #f0e8d8; border-radius: 30px; padding: 1rem 1.5rem; border: 1px solid #dacfbc; word-break: break-all; font-size: 0.9rem; color: #3e3a2e; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; box-shadow: inset 2px 2px 8px rgba(150, 120, 70, 0.05); }
-    .link-container .link-text { flex: 1; font-family: 'Courier New', monospace; color: #5f6b4b; background: #e6dccb; padding: 0.4rem 0.8rem; border-radius: 40px; overflow-x: auto; white-space: nowrap; font-size: 0.8rem; border: 1px solid #cdbc9f; }
-    .copy-btn { background: #dccdb8; border: 1px solid #b8aa92; padding: 0.4rem 1rem; border-radius: 30px; font-size: 0.8rem; color: #4a5c2e; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
-    .copy-btn:hover { background: #cdbc9f; color: #2e3a1e; }
-    .deploy-tip { margin-top: 0.8rem; padding: 0.6rem 1rem; background: #fff3cd; border: 1px solid #ffd966; border-radius: 20px; font-size: 0.8rem; color: #856404; text-align: center; line-height: 1.5; }
-    .receive-view { position: absolute; top: 0; left: 50%; z-index: 3; width: 100%; max-width: 680px; background-color: #e8dac8; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="1" stitchTiles="stitch"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.08 0"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.2"/></svg>'); background-blend-mode: overlay; border-radius: 4px 20px 20px 4px; box-shadow: 6px 10px 20px rgba(120, 90, 40, 0.2); padding: 2.5rem 2rem 2rem 2.5rem; border-left: 6px solid #b8a88b; opacity: 0; visibility: hidden; transform: translateX(-50%) translateY(8%) scale(0.96); transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.5s ease 0.15s; pointer-events: none; }
-    .receive-view.extracted { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0) scale(1); pointer-events: auto; }
-    .receive-view .recipient-header .recipient-name { color: #4a5c2e; }
-    .receive-message { font-size: 1.2rem; line-height: 1.9; color: #3e3a2e; font-family: '楷体', 'KaiTi', 'Courier New', cursive; white-space: pre-wrap; word-break: break-word; margin: 1.8rem 0; padding: 0.5rem 0; border-bottom: 1px solid #dacfbc; background-image: repeating-linear-gradient(to bottom, transparent, transparent 37px, #d6c6ad 38px, transparent 39px); background-size: 100% 39px; background-position: 0 8px; max-height: 400px; overflow-y: auto; }
-    .receive-signature { text-align: right; font-size: 1.3rem; font-family: '楷体', 'KaiTi', 'Courier New', cursive; color: #4a5c2e; border-top: 1px dashed #b8aa92; padding-top: 1.2rem; margin-top: 1rem; letter-spacing: 2px; }
-    .receive-signature span { color: #9b8b74; font-size: 0.9rem; margin-right: 10px; }
-    .back-to-write { display: inline-block; margin-top: 2rem; background: #ddcfba; border: 1px solid #b8aa92; padding: 0.6rem 1.5rem; border-radius: 40px; color: #4a5c2e; text-decoration: none; font-size: 0.9rem; letter-spacing: 2px; transition: all 0.2s; cursor: pointer; box-shadow: 0 2px 6px rgba(140, 110, 70, 0.1); }
-    .back-to-write:hover { background: #cfbea5; }
-    .hidden { display: none !important; }
-    .envelope.opened .envelope-flap { transform: rotateX(180deg); box-shadow: 0 8px 16px rgba(120, 90, 40, 0.15); }
-    .envelope.opened { transform: translateY(18%) scale(0.88); opacity: 0; pointer-events: none; box-shadow: none; }
-    .envelope.opened .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(0.4); transition: opacity 0.4s ease, transform 0.4s ease; }
-    .envelope.opened .envelope-recipient { opacity: 0; transition: opacity 0.3s ease; }
-    .seal-hint.hide { opacity: 0; pointer-events: none; }
-    .letter-paper.extracted { opacity: 1; transform: translateX(-50%) translateY(0%) scale(1); pointer-events: auto; }
-    @media (max-width: 500px) { .letter-paper { padding: 1.5rem 1.2rem 1.5rem 1.8rem; } .recipient-name { font-size: 1.4rem; } .letter-text { font-size: 1rem; } .signature-input { font-size: 1.1rem; min-width: 100px; } .wax-seal { width: 70px; height: 70px; } .wax-seal::before { font-size: 1.5rem; } .envelope-recipient { font-size: 1rem; bottom: 12%; } }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Courier New", "楷体", "KaiTi", "Times New Roman", serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      background-color: #f7f1e0;
+      background-image:
+        radial-gradient(circle at 10% 30%, rgba(204, 221, 170, 0.3), transparent 35%),
+        radial-gradient(circle at 90% 70%, rgba(235, 210, 140, 0.4), transparent 40%);
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .envelope {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1.65 / 1;
+      margin: 0 auto;
+      border-radius: 8px;
+      background-color: #e8dac8;
+      box-shadow: 6px 10px 20px rgba(120, 90, 40, 0.25), 0 0 0 1px #d6c6ad inset;
+      transition:
+        transform 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+        opacity 0.6s ease 0.3s,
+        box-shadow 0.3s ease;
+    }
+
+    .envelope::before,
+    .envelope::after {
+      position: absolute;
+      bottom: 0;
+      z-index: 1;
+      width: 50%;
+      height: 55%;
+      content: "";
+      background-color: #d8c9b4;
+    }
+
+    .envelope::before {
+      left: 0;
+      border-radius: 0 0 0 8px;
+      clip-path: polygon(0 0, 100% 100%, 0 100%);
+    }
+
+    .envelope::after {
+      right: 0;
+      border-radius: 0 0 8px 0;
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 5;
+      width: 100%;
+      height: 55%;
+      border-radius: 8px 8px 0 0;
+      background: linear-gradient(160deg, #dccdb8, #cfbea5);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      backface-visibility: hidden;
+      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .envelope-recipient {
+      position: absolute;
+      bottom: 12%;
+      left: 50%;
+      z-index: 3;
+      max-width: 82%;
+      overflow: hidden;
+      color: #4a5c2e;
+      font-family: "楷体", "KaiTi", cursive;
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transform: translateX(-50%);
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 10;
+      display: flex;
+      width: 88px;
+      height: 88px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 50%;
+      color: rgba(255, 220, 200, 0.9);
+      background: radial-gradient(circle at 35% 35%, #c0392b, #8e1a0f 70%);
+      box-shadow:
+        0 4px 12px rgba(80, 20, 10, 0.5),
+        inset 0 2px 6px rgba(255, 180, 160, 0.3),
+        inset 0 -4px 8px rgba(40, 0, 0, 0.4),
+        0 0 0 3px #a52216;
+      cursor: pointer;
+      font-size: 2rem;
+      text-shadow: 1px 1px 2px rgba(60, 10, 0, 0.5);
+      transform: translate(-50%, -50%);
+      animation: sealPulse 2.5s ease-in-out infinite;
+      transition: transform 0.3s ease, opacity 0.4s ease;
+    }
+
+    .wax-seal:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .wax-seal:focus-visible {
+      outline: 3px solid #4a5c2e;
+      outline-offset: 6px;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% {
+        box-shadow:
+          0 4px 12px rgba(80, 20, 10, 0.5),
+          inset 0 2px 6px rgba(255, 180, 160, 0.3),
+          inset 0 -4px 8px rgba(40, 0, 0, 0.4),
+          0 0 0 3px #a52216,
+          0 0 0 0 rgba(185, 70, 50, 0.4);
+      }
+      50% {
+        box-shadow:
+          0 4px 12px rgba(80, 20, 10, 0.5),
+          inset 0 2px 6px rgba(255, 180, 160, 0.3),
+          inset 0 -4px 8px rgba(40, 0, 0, 0.4),
+          0 0 0 3px #a52216,
+          0 0 0 10px rgba(185, 70, 50, 0.15);
+      }
+    }
+
+    .seal-hint {
+      margin-top: 1.8rem;
+      color: #7a6b54;
+      font-family: "楷体", "KaiTi", cursive;
+      font-size: 0.95rem;
+      letter-spacing: 3px;
+      opacity: 0.85;
+      text-align: center;
+      transition: opacity 0.4s ease;
+    }
+
+    .letter-paper {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      z-index: 3;
+      width: 100%;
+      max-width: 680px;
+      padding: 2.5rem 2rem 2rem 2.5rem;
+      border-left: 6px solid #b8a88b;
+      border-radius: 4px 20px 20px 4px;
+      background-color: #e8dac8;
+      box-shadow:
+        6px 10px 20px rgba(120, 90, 40, 0.2),
+        0 0 0 1px #d6c6ad inset,
+        2px 2px 10px rgba(0, 0, 0, 0.05) inset;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transform: translateX(-50%) translateY(8%) scale(0.96);
+      transition:
+        transform 1s cubic-bezier(0.23, 1, 0.32, 1),
+        opacity 0.5s ease 0.15s;
+    }
+
+    .letter-paper::before {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      color: rgba(120, 150, 90, 0.4);
+      content: "❧";
+      font-size: 2.5rem;
+      pointer-events: none;
+    }
+
+    .letter-paper.extracted {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .envelope.opened .envelope-flap {
+      box-shadow: 0 8px 16px rgba(120, 90, 40, 0.15);
+      transform: rotateX(180deg);
+    }
+
+    .envelope.opened {
+      box-shadow: none;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18%) scale(0.88);
+    }
+
+    .envelope.opened .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.4);
+    }
+
+    .envelope.opened .envelope-recipient {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .recipient-header {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed #b8aa92;
+      color: #5a4e3c;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+    }
+
+    .recipient-label {
+      margin-right: 8px;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      color: #9b8b74;
+      background: #dccdb8;
+      font-size: 0.9rem;
+    }
+
+    .recipient-name {
+      flex: 1;
+      color: #4a5c2e;
+      font-family: "楷体", "KaiTi", cursive;
+      font-size: 1.6rem;
+      overflow-wrap: anywhere;
+    }
+
+    .receive-message {
+      margin: 1.8rem 0;
+      padding: 0.5rem 0 1rem;
+      border-bottom: 1px solid #dacfbc;
+      color: #3e3a2e;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 37px,
+        #d6c6ad 38px,
+        transparent 39px
+      );
+      background-position: 0 8px;
+      background-size: 100% 39px;
+      font-family: "楷体", "KaiTi", "Courier New", cursive;
+      font-size: 1.2rem;
+      line-height: 1.9;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .signature {
+      margin-top: 1rem;
+      padding-top: 1.2rem;
+      border-top: 1px dashed #b8aa92;
+      color: #4a5c2e;
+      font-family: "楷体", "KaiTi", cursive;
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      text-align: right;
+    }
+
+    .signature-label {
+      margin-right: 10px;
+      color: #9b8b74;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 500px) {
+      .letter-paper {
+        padding: 1.5rem 1.2rem 1.5rem 1.8rem;
+      }
+      .wax-seal {
+        width: 70px;
+        height: 70px;
+        font-size: 1.5rem;
+      }
+      .envelope-recipient {
+        font-size: 1rem;
+      }
+      .recipient-name {
+        font-size: 1.3rem;
+      }
+      .receive-message {
+        font-size: 1rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <div id="stage" class="stage">
-    <div id="letterPaper" class="letter-paper">
-      <div class="recipient-header"><span class="label">To·</span><div id="recipientDisplay" class="recipient-name" contenteditable="true" spellcheck="false"></div></div>
-      <div class="letter-content">
-        <div id="letterTextWrapper" class="letter-text-wrapper folded"><textarea id="letterText" class="letter-text" placeholder="写下你想说的话……&#10;（点击下方按钮可展开/折叠长信）"></textarea></div>
-        <button id="foldToggleBtn" class="fold-toggle">展开全文</button>
+  <main class="stage">
+    <section id="letterPaper" class="letter-paper" aria-hidden="true">
+      <header class="recipient-header">
+        <span class="recipient-label">To·</span>
+        <div class="recipient-name">babeก็ʕ•͡ᴥ•ʔ ก้</div>
+      </header>
+      <div class="receive-message">I miss you so much!
+You know how important you are in my heart
+And we are the best friend ,
+Hope you can come back as early as you can!^_^
+嘿嘿嘿
+冬至快乐
+团团圆圆
+期待你早日回来
+我会一直陪着你的
+只要你不丢下我
+爱你哟˘ε˘</div>
+      <div class="signature">
+        <span class="signature-label">——</span>Babeԅ(¯⌓¯ԅ)
       </div>
-      <div class="signature-area"><span class="signature-label">署名·</span><input type="text" id="signatureInput" class="signature-input" placeholder="你的名字" value=""></div>
-      <button id="generateLinkBtn" class="generate-btn">生成信笺链接</button>
-      <div id="linkContainer" class="link-container" style="display: none;"><span class="link-text" id="generatedLink"></span><button id="copyLinkBtn" class="copy-btn">复制</button></div>
-    </div>
-    <div id="envelope" class="envelope"><div class="envelope-flap"></div><div class="envelope-recipient" id="envelopeRecipient">亲爱的朋友</div><div class="wax-seal" id="waxSeal" title="点击火漆印章，展开信件"></div></div>
-  </div>
-  <div id="sealHint" class="seal-hint"><span>轻触火漆印章，展开信件</span></div>
-  <div id="receiveStage" class="stage" style="display: none;">
-    <div id="receiveView" class="receive-view">
-      <div class="recipient-header"><span class="label">To·</span><div id="receiveRecipient" class="recipient-name">亲爱的朋友</div></div>
-      <div id="receiveMessage" class="receive-message"></div>
-      <div id="receiveSignature" class="receive-signature"><span>——</span> <span id="signatureContent"></span></div>
-      <a id="backToWriteLink" class="back-to-write" href="#">✎ 写一封新的信</a>
-    </div>
-    <div id="receiveEnvelope" class="envelope">
+    </section>
+
+    <div id="envelope" class="envelope">
       <div class="envelope-flap"></div>
-      <div class="envelope-recipient" id="receiveEnvelopeRecipient">亲爱的朋友</div>
-      <div class="wax-seal" id="receiveWaxSeal" title="点击火漆印章，展开信件"></div>
+      <div class="envelope-recipient">babeก็ʕ•͡ᴥ•ʔ ก้</div>
+      <button id="waxSeal" class="wax-seal" type="button" aria-label="点击火漆印章，展开信件">✉</button>
     </div>
-  </div>
-  <div id="receiveSealHint" class="seal-hint" style="display: none;"><span>轻触火漆印章，展开信件</span></div>
+  </main>
+  <p id="sealHint" class="seal-hint">轻触火漆印章，展开信件</p>
+
   <script>
     (function() {
-      const stage = document.getElementById('stage');
       const envelope = document.getElementById('envelope');
       const waxSeal = document.getElementById('waxSeal');
-      const envelopeRecipient = document.getElementById('envelopeRecipient');
       const letterPaper = document.getElementById('letterPaper');
       const sealHint = document.getElementById('sealHint');
-      const recipientDisplay = document.getElementById('recipientDisplay');
-      const letterText = document.getElementById('letterText');
-      const letterTextWrapper = document.getElementById('letterTextWrapper');
-      const foldToggleBtn = document.getElementById('foldToggleBtn');
-      const signatureInput = document.getElementById('signatureInput');
-      const generateLinkBtn = document.getElementById('generateLinkBtn');
-      const linkContainer = document.getElementById('linkContainer');
-      const generatedLinkSpan = document.getElementById('generatedLink');
-      const copyLinkBtn = document.getElementById('copyLinkBtn');
-      const receiveView = document.getElementById('receiveView');
-      const receiveStage = document.getElementById('receiveStage');
-      const receiveEnvelope = document.getElementById('receiveEnvelope');
-      const receiveWaxSeal = document.getElementById('receiveWaxSeal');
-      const receiveEnvelopeRecipient = document.getElementById('receiveEnvelopeRecipient');
-      const receiveSealHint = document.getElementById('receiveSealHint');
-      const receiveRecipient = document.getElementById('receiveRecipient');
-      const receiveMessage = document.getElementById('receiveMessage');
-      const signatureContent = document.getElementById('signatureContent');
-      const backToWriteLink = document.getElementById('backToWriteLink');
-      let isFolded = true;
       let isOpened = false;
-      let isReceivedOpened = false;
-      function openLetter() {
+
+      waxSeal.addEventListener('click', function() {
         if (isOpened) return;
         isOpened = true;
         envelope.classList.add('opened');
-        sealHint.classList.add('hide');
-        setTimeout(function() {
+        sealHint.style.opacity = '0';
+        sealHint.style.pointerEvents = 'none';
+        letterPaper.setAttribute('aria-hidden', 'false');
+        window.setTimeout(function() {
           letterPaper.classList.add('extracted');
-          initFoldState();
-          setTimeout(function() { letterText.focus(); }, 400);
         }, 350);
-      }
-      waxSeal.addEventListener('click', function(e) { e.stopPropagation(); openLetter(); });
-      envelope.addEventListener('click', function(e) { if (e.target === waxSeal) return; if (isOpened) return; openLetter(); });
-      receiveWaxSeal.addEventListener('click', function(e) {
-        e.stopPropagation();
-        if (isReceivedOpened) return;
-        isReceivedOpened = true;
-        receiveEnvelope.classList.add('opened');
-        receiveSealHint.classList.add('hide');
-        setTimeout(function() { receiveView.classList.add('extracted'); }, 350);
       });
-      recipientDisplay.addEventListener('keydown', function(e) { if (e.key === 'Enter') e.preventDefault(); });
-      recipientDisplay.addEventListener('input', function() {
-        let name = this.innerText.trim();
-        if (name.length > 20) name = name.substring(0, 20) + '…';
-        envelopeRecipient.textContent = name || '亲爱的朋友';
-        if (this.innerText.includes('\n')) this.innerText = this.innerText.replace(/\n/g, ' ');
-      });
-      recipientDisplay.addEventListener('blur', function() {
-        if (this.innerText.trim() === '') { this.innerText = ''; envelopeRecipient.textContent = '亲爱的朋友'; }
-      });
-      function setFolded(folded) {
-        isFolded = folded;
-        if (folded) {
-          letterTextWrapper.classList.add('folded');
-          letterTextWrapper.style.maxHeight = '180px';
-          letterTextWrapper.style.overflow = 'hidden';
-          letterText.style.overflowY = 'hidden';
-          foldToggleBtn.textContent = '展开全文';
-        } else {
-          letterTextWrapper.classList.remove('folded');
-          letterTextWrapper.style.maxHeight = 'none';
-          letterTextWrapper.style.overflow = 'visible';
-          letterText.style.overflowY = 'auto';
-          foldToggleBtn.textContent = '折叠信件';
-        }
-      }
-      function initFoldState() { setFolded(letterText.value.length >= 200); }
-      foldToggleBtn.addEventListener('click', function() { setFolded(!isFolded); });
-      function generateLink() {
-        let recipientName = recipientDisplay.innerText.trim();
-        if (recipientName === '' || recipientName === '未填写') recipientName = '亲爱的朋友';
-        if (recipientName.length > 30) recipientName = recipientName.substring(0, 30) + '…';
-        const content = letterText.value.trim();
-        const signature = signatureInput.value.trim() || '一位朋友';
-        const params = new URLSearchParams();
-        params.set('to', recipientName);
-        params.set('msg', content);
-        params.set('from', signature);
-        const baseUrl = window.location.href.split('?')[0].split('#')[0];
-        const fullUrl = baseUrl + '?' + params.toString();
-        generatedLinkSpan.textContent = fullUrl;
-        linkContainer.style.display = 'flex';
-        const existingTip = document.getElementById('deployTip');
-        if (window.location.protocol === 'file:') {
-          if (!existingTip) {
-            const tip = document.createElement('div');
-            tip.id = 'deployTip';
-            tip.className = 'deploy-tip';
-            tip.innerHTML = '⚠️ 当前是本地文件（file://）打开，生成的链接只能在您自己的电脑上打开。<br>要发给朋友，请把本页面部署到网上（如 GitHub Pages、Vercel、Gitee Pages 等），再生成链接。';
-            linkContainer.parentNode.insertBefore(tip, linkContainer.nextSibling);
-          }
-        } else if (existingTip) existingTip.remove();
-        linkContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-      generateLinkBtn.addEventListener('click', generateLink);
-      copyLinkBtn.addEventListener('click', function() {
-        const linkText = generatedLinkSpan.textContent;
-        navigator.clipboard.writeText(linkText).then(() => {
-          copyLinkBtn.textContent = '已复制！';
-          setTimeout(() => { copyLinkBtn.textContent = '复制'; }, 2000);
-        }).catch(() => {
-          const range = document.createRange();
-          range.selectNode(generatedLinkSpan);
-          window.getSelection().removeAllRanges();
-          window.getSelection().addRange(range);
-          document.execCommand('copy');
-          copyLinkBtn.textContent = '已复制！';
-          setTimeout(() => { copyLinkBtn.textContent = '复制'; }, 2000);
-        });
-      });
-      function checkForLetterInURL() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const to = urlParams.get('to');
-        const msg = urlParams.get('msg');
-        const from = urlParams.get('from');
-        if (to || msg || from) {
-          stage.style.display = 'none';
-          sealHint.style.display = 'none';
-          receiveStage.style.display = 'block';
-          receiveSealHint.style.display = 'block';
-          receiveRecipient.innerText = to || '亲爱的朋友';
-          receiveEnvelopeRecipient.innerText = to || '亲爱的朋友';
-          receiveMessage.textContent = msg || '（这封信还没有内容……）';
-          signatureContent.innerText = from || '一位朋友';
-        } else {
-          stage.style.display = 'block';
-          sealHint.style.display = 'block';
-          receiveStage.style.display = 'none';
-          receiveSealHint.style.display = 'none';
-        }
-      }
-      backToWriteLink.addEventListener('click', function(e) { e.preventDefault(); window.location.href = window.location.pathname; });
-      checkForLetterInURL();
     })();
   </script>
 </body>
