@@ -49,7 +49,8 @@
     .copy-btn { background: #dccdb8; border: 1px solid #b8aa92; padding: 0.4rem 1rem; border-radius: 30px; font-size: 0.8rem; color: #4a5c2e; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
     .copy-btn:hover { background: #cdbc9f; color: #2e3a1e; }
     .deploy-tip { margin-top: 0.8rem; padding: 0.6rem 1rem; background: #fff3cd; border: 1px solid #ffd966; border-radius: 20px; font-size: 0.8rem; color: #856404; text-align: center; line-height: 1.5; }
-    .receive-view { display: none; max-width: 680px; width: 100%; background-color: #e8dac8; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="1" stitchTiles="stitch"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.08 0"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.2"/></svg>'); background-blend-mode: overlay; border-radius: 4px 20px 20px 4px; box-shadow: 6px 10px 20px rgba(120, 90, 40, 0.2); padding: 2.5rem 2rem 2rem 2.5rem; border-left: 6px solid #b8a88b; position: relative; }
+    .receive-view { position: absolute; top: 0; left: 50%; z-index: 3; width: 100%; max-width: 680px; background-color: #e8dac8; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="1" stitchTiles="stitch"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.08 0"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.2"/></svg>'); background-blend-mode: overlay; border-radius: 4px 20px 20px 4px; box-shadow: 6px 10px 20px rgba(120, 90, 40, 0.2); padding: 2.5rem 2rem 2rem 2.5rem; border-left: 6px solid #b8a88b; opacity: 0; visibility: hidden; transform: translateX(-50%) translateY(8%) scale(0.96); transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.5s ease 0.15s; pointer-events: none; }
+    .receive-view.extracted { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0) scale(1); pointer-events: auto; }
     .receive-view .recipient-header .recipient-name { color: #4a5c2e; }
     .receive-message { font-size: 1.2rem; line-height: 1.9; color: #3e3a2e; font-family: '楷体', 'KaiTi', 'Courier New', cursive; white-space: pre-wrap; word-break: break-word; margin: 1.8rem 0; padding: 0.5rem 0; border-bottom: 1px solid #dacfbc; background-image: repeating-linear-gradient(to bottom, transparent, transparent 37px, #d6c6ad 38px, transparent 39px); background-size: 100% 39px; background-position: 0 8px; max-height: 400px; overflow-y: auto; }
     .receive-signature { text-align: right; font-size: 1.3rem; font-family: '楷体', 'KaiTi', 'Courier New', cursive; color: #4a5c2e; border-top: 1px dashed #b8aa92; padding-top: 1.2rem; margin-top: 1rem; letter-spacing: 2px; }
@@ -81,12 +82,20 @@
     <div id="envelope" class="envelope"><div class="envelope-flap"></div><div class="envelope-recipient" id="envelopeRecipient">亲爱的朋友</div><div class="wax-seal" id="waxSeal" title="点击火漆印章，展开信件"></div></div>
   </div>
   <div id="sealHint" class="seal-hint"><span>轻触火漆印章，展开信件</span></div>
-  <div id="receiveView" class="receive-view">
-    <div class="recipient-header"><span class="label">To·</span><div id="receiveRecipient" class="recipient-name">亲爱的朋友</div></div>
-    <div id="receiveMessage" class="receive-message"></div>
-    <div id="receiveSignature" class="receive-signature"><span>——</span> <span id="signatureContent"></span></div>
-    <a id="backToWriteLink" class="back-to-write" href="#">✎ 写一封新的信</a>
+  <div id="receiveStage" class="stage" style="display: none;">
+    <div id="receiveView" class="receive-view">
+      <div class="recipient-header"><span class="label">To·</span><div id="receiveRecipient" class="recipient-name">亲爱的朋友</div></div>
+      <div id="receiveMessage" class="receive-message"></div>
+      <div id="receiveSignature" class="receive-signature"><span>——</span> <span id="signatureContent"></span></div>
+      <a id="backToWriteLink" class="back-to-write" href="#">✎ 写一封新的信</a>
+    </div>
+    <div id="receiveEnvelope" class="envelope">
+      <div class="envelope-flap"></div>
+      <div class="envelope-recipient" id="receiveEnvelopeRecipient">亲爱的朋友</div>
+      <div class="wax-seal" id="receiveWaxSeal" title="点击火漆印章，展开信件"></div>
+    </div>
   </div>
+  <div id="receiveSealHint" class="seal-hint" style="display: none;"><span>轻触火漆印章，展开信件</span></div>
   <script>
     (function() {
       const stage = document.getElementById('stage');
@@ -105,12 +114,18 @@
       const generatedLinkSpan = document.getElementById('generatedLink');
       const copyLinkBtn = document.getElementById('copyLinkBtn');
       const receiveView = document.getElementById('receiveView');
+      const receiveStage = document.getElementById('receiveStage');
+      const receiveEnvelope = document.getElementById('receiveEnvelope');
+      const receiveWaxSeal = document.getElementById('receiveWaxSeal');
+      const receiveEnvelopeRecipient = document.getElementById('receiveEnvelopeRecipient');
+      const receiveSealHint = document.getElementById('receiveSealHint');
       const receiveRecipient = document.getElementById('receiveRecipient');
       const receiveMessage = document.getElementById('receiveMessage');
       const signatureContent = document.getElementById('signatureContent');
       const backToWriteLink = document.getElementById('backToWriteLink');
       let isFolded = true;
       let isOpened = false;
+      let isReceivedOpened = false;
       function openLetter() {
         if (isOpened) return;
         isOpened = true;
@@ -124,6 +139,14 @@
       }
       waxSeal.addEventListener('click', function(e) { e.stopPropagation(); openLetter(); });
       envelope.addEventListener('click', function(e) { if (e.target === waxSeal) return; if (isOpened) return; openLetter(); });
+      receiveWaxSeal.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (isReceivedOpened) return;
+        isReceivedOpened = true;
+        receiveEnvelope.classList.add('opened');
+        receiveSealHint.classList.add('hide');
+        setTimeout(function() { receiveView.classList.add('extracted'); }, 350);
+      });
       recipientDisplay.addEventListener('keydown', function(e) { if (e.key === 'Enter') e.preventDefault(); });
       recipientDisplay.addEventListener('input', function() {
         let name = this.innerText.trim();
@@ -202,14 +225,17 @@
         if (to || msg || from) {
           stage.style.display = 'none';
           sealHint.style.display = 'none';
-          receiveView.style.display = 'block';
+          receiveStage.style.display = 'block';
+          receiveSealHint.style.display = 'block';
           receiveRecipient.innerText = to || '亲爱的朋友';
+          receiveEnvelopeRecipient.innerText = to || '亲爱的朋友';
           receiveMessage.textContent = msg || '（这封信还没有内容……）';
           signatureContent.innerText = from || '一位朋友';
         } else {
           stage.style.display = 'block';
           sealHint.style.display = 'block';
-          receiveView.style.display = 'none';
+          receiveStage.style.display = 'none';
+          receiveSealHint.style.display = 'none';
         }
       }
       backToWriteLink.addEventListener('click', function(e) { e.preventDefault(); window.location.href = window.location.pathname; });
